@@ -1,0 +1,316 @@
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, 'Segoe UI', 'Inter', 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #10141e 0%, #1a1f2c 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+
+    /* Main card container */
+    .generator-card {
+      max-width: 550px;
+      width: 100%;
+      background: rgba(22, 28, 40, 0.85);
+      backdrop-filter: blur(2px);
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05);
+      padding: 1.8rem 2rem 2.2rem;
+      transition: all 0.2s ease;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      background: linear-gradient(135deg, #E0E7FF, #A5B4FC);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h1::before {
+      content: "🔐";
+      font-size: 1.8rem;
+      background: none;
+      -webkit-background-clip: unset;
+      color: #a5b4fc;
+    }
+
+    .sub {
+      color: #8e9baf;
+      font-size: 0.85rem;
+      margin-top: 6px;
+      margin-bottom: 28px;
+      border-left: 3px solid #4f7df3;
+      padding-left: 12px;
+    }
+
+    /* password display area */
+    .password-area {
+      background: #0f121b;
+      border-radius: 1.8rem;
+      padding: 0.2rem;
+      margin-bottom: 1.8rem;
+      border: 1px solid #2a3142;
+      transition: all 0.2s;
+    }
+
+    .password-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0b0e16;
+      border-radius: 1.8rem;
+      padding: 0.6rem 0.8rem 0.6rem 1.5rem;
+      gap: 12px;
+    }
+
+    #passwordOutput {
+      background: transparent;
+      border: none;
+      font-size: 1.45rem;
+      font-weight: 500;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      letter-spacing: 0.3px;
+      color: #eef2ff;
+      width: 100%;
+      outline: none;
+      word-break: break-all;
+      padding: 10px 0;
+    }
+
+    .copy-btn {
+      background: #1e2538;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #b9c7f0;
+      font-weight: 500;
+      transition: 0.2s;
+      font-size: 0.85rem;
+    }
+
+    .copy-btn:hover {
+      background: #2f3a55;
+      color: white;
+      transform: scale(0.97);
+    }
+
+    .copy-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* strength indicator */
+    .strength-section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.8rem;
+      background: #0c0f17;
+      padding: 0.7rem 1.2rem;
+      border-radius: 3rem;
+    }
+
+    .strength-label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #a3afcf;
+    }
+
+    .strength-bars {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .bar {
+      width: 38px;
+      height: 6px;
+      background: #2a3145;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .bar.active {
+      background: #4f7df3;
+      box-shadow: 0 0 3px #4f7df3;
+    }
+
+    #strengthText {
+      font-size: 0.8rem;
+      font-weight: 600;
+      min-width: 85px;
+      text-align: right;
+      color: #bfc9f0;
+    }
+
+    /* options panel */
+    .options-panel {
+      background: #0e121d;
+      border-radius: 1.8rem;
+      padding: 1.3rem 1.5rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .length-control {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .length-control label {
+      font-weight: 500;
+      color: #cddcff;
+    }
+
+    #lengthValue {
+      background: #191f2c;
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-weight: 600;
+      color: #a5b9ff;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      margin-top: 12px;
+      -webkit-appearance: none;
+      background: #242b3f;
+      height: 5px;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    input[type="range"]:focus {
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      background: #6d8eff;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 0 5px #6d8eff;
+      border: none;
+    }
+
+    .check-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1.2rem 0 0.6rem;
+    }
+
+    .check-group label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #171e2d;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.1s;
+      color: #cbd5ff;
+    }
+
+    .check-group input {
+      width: 17px;
+      height: 17px;
+      accent-color: #4f7df3;
+      cursor: pointer;
+    }
+
+    .generate-btn {
+      width: 100%;
+      background: linear-gradient(95deg, #2b3b6e, #1f2b4e);
+      border: none;
+      padding: 14px 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: white;
+      border-radius: 3rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      letter-spacing: 0.5px;
+      margin-top: 6px;
+      box-shadow: 0 6px 0 #0f1420;
+    }
+
+    .generate-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 3px 0 #0f1420;
+    }
+
+    .generate-btn:hover {
+      background: linear-gradient(95deg, #3c4f82, #283558);
+    }
+
+    .footer-note {
+      font-size: 0.7rem;
+      text-align: center;
+      color: #5d6e91;
+      margin-top: 1.8rem;
+      border-top: 1px solid #20273b;
+      padding-top: 1rem;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f2937e6;
+      backdrop-filter: blur(12px);
+      color: #d9e6ff;
+      padding: 8px 20px;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      z-index: 1000;
+      transition: opacity 0.2s;
+      pointer-events: none;
+      opacity: 0;
+      border: 1px solid #4f7df3;
+    }
+
+    @media (max-width: 500px) {
+      .generator-card {
+        padding: 1.2rem;
+      }
+      .password-wrapper {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      #passwordOutput {
+        font-size: 1rem;
+        text-align: center;
+      }
+      .check-group label {
+        padding: 4px 12px;
+        font-size: 0.75rem;
+      }
+    }

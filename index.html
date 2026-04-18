@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Secure Password Generator | Customizable & Strong</title>
+  <link rel="stylesheet" href="/style.css">
+
+</head>
+<body>
+
+<div class="generator-card">
+  <h1>PassForge</h1>
+  <div class="sub">⚡ Create strong, unpredictable passwords</div>
+
+  <!-- Password field -->
+  <div class="password-area">
+    <div class="password-wrapper">
+      <input type="text" id="passwordOutput" readonly placeholder="Your secure password" value="N7#kLp$9mQwR">
+      <button class="copy-btn" id="copyBtn">
+        <span>📋</span> <span>Copy</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Strength meter -->
+  <div class="strength-section">
+    <span class="strength-label">🔒 PASSWORD STRENGTH</span>
+    <div class="strength-bars">
+      <div class="bar" id="bar1"></div>
+      <div class="bar" id="bar2"></div>
+      <div class="bar" id="bar3"></div>
+      <div class="bar" id="bar4"></div>
+    </div>
+    <span id="strengthText">Medium</span>
+  </div>
+
+  <!-- Options -->
+  <div class="options-panel">
+    <div class="length-control">
+      <label>🔢 Length: <span id="lengthValue">14</span></label>
+      <input type="range" id="lengthSlider" min="6" max="32" value="14" step="1">
+    </div>
+
+    <div class="check-group">
+      <label>
+        <input type="checkbox" id="uppercaseCheck" checked> A-Z
+      </label>
+      <label>
+        <input type="checkbox" id="lowercaseCheck" checked> a-z
+      </label>
+      <label>
+        <input type="checkbox" id="numbersCheck" checked> 0-9
+      </label>
+      <label>
+        <input type="checkbox" id="symbolsCheck" checked> !@#$%^&*
+      </label>
+    </div>
+    <div style="font-size: 0.7rem; color:#6f7da0; margin-top: 12px; text-align: right;">
+      ⚡ at least one character set required
+    </div>
+  </div>
+
+  <button class="generate-btn" id="generateBtn">
+    <span>🔄</span> GENERATE NEW PASSWORD
+  </button>
+  <div class="footer-note">
+    Secure & local — all processing happens in your browser
+  </div>
+</div>
+
+<div id="toastMsg" class="toast-msg">✅ Copied to clipboard!</div>
+
+<script src="/script.js"></script>
+</body>
+</html>
